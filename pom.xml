@@ -66,6 +66,34 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+			<plugin>
+				<groupId>org.jooq</groupId>
+				<artifactId>jooq-codegen-maven</artifactId>
+				<executions>
+					<execution>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<generator>
+						<target>
+							<packageName>br.com.otavio.practice</packageName>
+						</target>
+						<database>
+							<excludes>pg_catalog.* | information_schema.*</excludes>
+						</database>
+					</generator>
+					<jdbc>
+						<driver>org.postgresql.Driver</driver>
+						<url>jdbc:postgresql://localhost:5432/practice</url>
+						<user>postgres</user>
+						<password>1234</password>
+					</jdbc>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
