@@ -1,9 +1,10 @@
 package br.com.otavio.practice.repository;
 
-import br.com.otavio.practice.public_.tables.Students;
 import br.com.otavio.practice.public_.tables.records.StudentsRecord;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
+
+import static br.com.otavio.practice.public_.tables.Students.STUDENTS;
 
 @Repository
 public class StudentRepositoryImpl implements StudentRepository {
@@ -17,8 +18,8 @@ public class StudentRepositoryImpl implements StudentRepository {
     @Override
     public StudentsRecord findById(Long id) {
         return create
-                .selectFrom(Students.STUDENTS)
-                .where(Students.STUDENTS.ID.eq(id))
+                .selectFrom(STUDENTS)
+                .where(STUDENTS.ID.eq(id))
                 .fetchOne();
     }
 }
