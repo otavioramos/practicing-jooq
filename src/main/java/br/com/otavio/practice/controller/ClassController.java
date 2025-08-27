@@ -1,11 +1,10 @@
 package br.com.otavio.practice.controller;
 
+import br.com.otavio.practice.model.dto.ClassDTO;
+import br.com.otavio.practice.model.dto.NewClassDTO;
 import br.com.otavio.practice.model.dto.StudentDTO;
 import br.com.otavio.practice.service.ClassService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,5 +21,10 @@ public class ClassController {
     @GetMapping("{id}/students")
     public List<StudentDTO> getStudentsByClassId(@PathVariable("id") Long classId) {
         return service.getStudentsByClassId(classId);
+    }
+
+    @PostMapping
+    public ClassDTO insert(@RequestBody NewClassDTO newClass) {
+        return service.insert(newClass.name(), newClass.totalHours());
     }
 }
