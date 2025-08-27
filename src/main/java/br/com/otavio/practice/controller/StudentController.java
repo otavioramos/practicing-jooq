@@ -1,6 +1,8 @@
 package br.com.otavio.practice.controller;
 
+import br.com.otavio.practice.model.dto.AddClassToStudentBodyDTO;
 import br.com.otavio.practice.model.dto.NewStudentDTO;
+import br.com.otavio.practice.model.dto.StudentClassDTO;
 import br.com.otavio.practice.model.dto.StudentDTO;
 import br.com.otavio.practice.service.StudentService;
 import org.springframework.web.bind.annotation.*;
@@ -23,5 +25,10 @@ public class StudentController {
     @PostMapping
     public StudentDTO insert(@RequestBody NewStudentDTO newStudent) {
         return studentService.insert(newStudent.name(), newStudent.dob());
+    }
+
+    @PutMapping("{id}/class")
+    public StudentClassDTO update(@PathVariable("id") Long studentId, @RequestBody AddClassToStudentBodyDTO dto) {
+        return studentService.addClassToStudent(studentId, dto.classId());
     }
 }

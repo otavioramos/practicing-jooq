@@ -1,10 +1,14 @@
 package br.com.otavio.practice.service;
 
+import br.com.otavio.practice.model.dto.StudentClassDTO;
 import br.com.otavio.practice.model.dto.StudentDTO;
 import br.com.otavio.practice.model.exception.StudentNotFoundException;
 import br.com.otavio.practice.model.mapper.StudentMapper;
 import br.com.otavio.practice.public_.tables.records.StudentsRecord;
+import br.com.otavio.practice.repository.StudentClassRepository;
 import br.com.otavio.practice.repository.StudentRepository;
+import org.jooq.Record7;
+import org.jooq.Result;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -14,9 +18,12 @@ import java.time.format.DateTimeFormatter;
 public class StudentService {
 
     private final StudentRepository studentRepository;
+    private final StudentClassRepository studentClassRepository;
 
-    public StudentService(StudentRepository studentRepository) {
+    public StudentService(StudentRepository studentRepository,
+                          StudentClassRepository studentClassRepository) {
         this.studentRepository = studentRepository;
+        this.studentClassRepository = studentClassRepository;
     }
 
     public StudentDTO findById(Long id) {
@@ -41,5 +48,14 @@ public class StudentService {
         }
 
         return StudentMapper.toStudentDTO(studentRecord);
+    }
+
+    public StudentClassDTO addClassToStudent(Long studentId, Long classId) {
+        studentClassRepository.insert(studentId, classId);
+
+        Result<Record7<Long, String, LocalDate, Long, String, Short, Integer>> records =
+                studentRepository.findStudentAndClassesByStudentId(studentId);
+
+        return StudentMapper.toStudentClassDTO(records);
     }
 }
