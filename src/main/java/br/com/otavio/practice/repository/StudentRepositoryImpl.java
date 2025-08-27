@@ -9,15 +9,15 @@ import static br.com.otavio.practice.public_.tables.Students.STUDENTS;
 @Repository
 public class StudentRepositoryImpl implements StudentRepository {
 
-    private final DSLContext create;
+    private final DSLContext context;
 
-    public StudentRepositoryImpl(DSLContext create) {
-        this.create = create;
+    public StudentRepositoryImpl(DSLContext context) {
+        this.context = context;
     }
 
     @Override
     public StudentsRecord findById(Long id) {
-        return create
+        return context
                 .selectFrom(STUDENTS)
                 .where(STUDENTS.ID.eq(id))
                 .fetchOne();
