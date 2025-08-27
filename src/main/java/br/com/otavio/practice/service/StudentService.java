@@ -53,6 +53,10 @@ public class StudentService {
     public StudentClassDTO addClassToStudent(Long studentId, Long classId) {
         studentClassRepository.insert(studentId, classId);
 
+        return getStudentWithClasses(studentId);
+    }
+
+    public StudentClassDTO getStudentWithClasses(Long studentId) {
         Result<Record7<Long, String, LocalDate, Long, String, Short, Integer>> records =
                 studentRepository.findStudentAndClassesByStudentId(studentId);
 

@@ -22,6 +22,11 @@ public class StudentController {
         return studentService.findById(id);
     }
 
+    @GetMapping("{id}/class")
+    public StudentClassDTO findStudentWithClassesById(@PathVariable("id") Long id) {
+        return studentService.getStudentWithClasses(id);
+    }
+
     @PostMapping
     public StudentDTO insert(@RequestBody NewStudentDTO newStudent) {
         return studentService.insert(newStudent.name(), newStudent.dob());
