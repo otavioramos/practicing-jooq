@@ -1,11 +1,9 @@
 package br.com.otavio.practice.controller;
 
+import br.com.otavio.practice.model.dto.NewStudentDTO;
 import br.com.otavio.practice.model.dto.StudentDTO;
 import br.com.otavio.practice.service.StudentService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/student")
@@ -20,5 +18,10 @@ public class StudentController {
     @GetMapping("{id}")
     public StudentDTO findById(@PathVariable("id") Long id) {
         return studentService.findById(id);
+    }
+
+    @PostMapping
+    public StudentDTO insert(@RequestBody NewStudentDTO newStudent) {
+        return studentService.insert(newStudent.name(), newStudent.dob());
     }
 }
