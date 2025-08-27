@@ -7,6 +7,8 @@ import br.com.otavio.practice.model.dto.StudentDTO;
 import br.com.otavio.practice.service.StudentService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/student")
 public class StudentController {
@@ -17,14 +19,19 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public StudentDTO findById(@PathVariable("id") Long id) {
         return studentService.findById(id);
     }
 
-    @GetMapping("{id}/class")
+    @GetMapping("/{id}/class")
     public StudentClassDTO findStudentWithClassesById(@PathVariable("id") Long id) {
         return studentService.getStudentWithClasses(id);
+    }
+
+    @GetMapping("/class")
+    public List<StudentDTO> getStudentsByNumberOfClasses(@RequestParam("greaterThan") Integer numberOfClasses) {
+        return studentService.getStudentsByNumberOfClasses(numberOfClasses);
     }
 
     @PostMapping

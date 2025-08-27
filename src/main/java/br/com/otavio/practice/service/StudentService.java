@@ -7,12 +7,15 @@ import br.com.otavio.practice.model.mapper.StudentMapper;
 import br.com.otavio.practice.public_.tables.records.StudentsRecord;
 import br.com.otavio.practice.repository.StudentClassRepository;
 import br.com.otavio.practice.repository.StudentRepository;
+import org.jooq.Record2;
 import org.jooq.Record7;
 import org.jooq.Result;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
+import java.util.List;
 
 @Service
 public class StudentService {
@@ -61,5 +64,20 @@ public class StudentService {
                 studentRepository.findStudentAndClassesByStudentId(studentId);
 
         return StudentMapper.toStudentClassDTO(records);
+    }
+
+    public List<StudentDTO> getStudentsByNumberOfClasses(Integer numberOfClasses) {
+        Result<Record2<Long, Integer>> records = studentRepository
+                .getStudentsByNumberOfClasses(numberOfClasses);
+
+        if (records.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        List<Long> ids = records.stream().map(Record2::value1).toList();
+
+        List<StudentsRecord> records2 = studentRepository.findByIds(ids);
+
+        return records2.stream().map(StudentMapper::toStudentDTO).toList();
     }
 }
